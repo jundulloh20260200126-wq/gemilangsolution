@@ -1,0 +1,35 @@
+[
+    {
+        "id": "lampu",
+        "name": "Lampu Meja Lumi",
+        "category": "Ruang kerja",
+        "description": "Cahaya hangat yang bikin sudut kerja terasa lebih nyaman.",
+        "price": 189000,
+        "icon": "✦",
+        "tone": "lavender",
+        "badge": "Favorit",
+        "stock": 12
+    },
+    {
+        "id": "tumbler",
+        "name": "Tumbler Terra",
+        "category": "Teman harian",
+        "description": "Temani aktivitasmu dengan minuman favorit, ke mana pun.",
+        "price": 129000,
+        "icon": "◒",
+        "tone": "peach",
+        "badge": "",
+        "stock": 18
+    },
+    {
+        "id": "notebook",
+        "name": "Notebook Daily",
+        "category": "Alat tulis",
+        "description": "Ruang untuk mencatat ide, rencana, dan hal-hal kecil.",
+        "price": 79000,
+        "icon": "▤",
+        "tone": "mint",
+        "badge": "",
+        "stock": 25
+    }
+]

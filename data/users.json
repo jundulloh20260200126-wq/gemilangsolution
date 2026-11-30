@@ -1,0 +1,41 @@
+[
+    {
+        "id": 1,
+        "name": "Administrator",
+        "username": "admin",
+        "email": "admin@gemilang.test",
+        "password_hash": "$2y$10$Ek98r8x7TFFLp77PWEQzPuMwKb9IL3z5ts\/kJrOecbV8SBUdZAMfK",
+        "role": "admin",
+        "created_at": "2026-11-30T04:23:04+00:00"
+    },
+    {
+        "id": 2,
+        "name": "budi",
+        "username": "budi",
+        "email": "budi@gemilang.test",
+        "password_hash": "$2y$10$NxAfHhmX.Gwmr0qPjg52je\/MDttTse.SdLuSHTr7\/bAd0aAmPjrxC",
+        "role": "teknisi",
+        "permissions": {
+            "pelanggan": [
+                "view"
+            ]
+        },
+        "active": true,
+        "created_at": "2026-11-30T08:50:10+00:00"
+    },
+    {
+        "id": 3,
+        "name": "sinta",
+        "username": "sinta",
+        "email": "sinta@gemilang.test",
+        "password_hash": "$2y$10$jHV10xk2PzzpDviRx6Qsy.fx50EUpYvZhbS5pUXWNUieNn4srZTSS",
+        "role": "keuangan",
+        "permissions": {
+            "transaksi": [
+                "view"
+            ]
+        },
+        "active": true,
+        "created_at": "2026-11-30T08:52:49+00:00"
+    }
+]

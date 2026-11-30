@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumentasi GemilangSolution</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #17243b;
+            --muted: #596a83;
+            --blue: #1769d2;
+            --line: #dce5f0;
+            --surface: #f4f8fd;
+            --code: #101a2d;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 38px 28px 64px;
+            color: var(--ink);
+            background: #fff;
+            font: 15px/1.65 "Segoe UI", Arial, sans-serif;
+        }
+        h1, h2, h3 { line-height: 1.25; break-after: avoid; }
+        h1 { margin: 0 0 15px; font-size: 34px; letter-spacing: -.8px; }
+        h2 { margin: 38px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 23px; }
+        h3 { margin: 24px 0 8px; font-size: 17px; }
+        p, li { color: #34445c; }
+        a { color: var(--blue); }
+        code {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: #edf3fa;
+            color: #174e91;
+            font: 0.92em Consolas, "Courier New", monospace;
+            overflow-wrap: anywhere;
+        }
+        pre {
+            margin: 12px 0 20px;
+            padding: 15px 17px;
+            overflow-wrap: anywhere;
+            border: 1px solid #263650;
+            border-radius: 9px;
+            background: var(--code);
+            color: #e6efff;
+            font: 12px/1.6 Consolas, "Courier New", monospace;
+            white-space: pre-wrap;
+            break-inside: avoid;
+        }
+        pre code { padding: 0; background: transparent; color: inherit; }
+        table { width: 100%; margin: 14px 0 20px; border-collapse: collapse; }
+        th, td { padding: 9px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+        th { background: var(--surface); color: #243650; }
+        td { color: #34445c; }
+        figure {
+            margin: 18px 0 26px;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            break-inside: avoid;
+        }
+        figure img { display: block; width: 100%; max-height: 205mm; object-fit: contain; }
+        figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; }
+        .cover {
+            min-height: 235mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: linear-gradient(145deg, #f3f8ff, #fff 65%);
+            break-after: page;
+        }
+        .cover .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+        .cover h1 { max-width: 700px; font-size: 46px; }
+        .cover .lead { max-width: 650px; color: var(--muted); font-size: 18px; }
+        .cover .meta { margin-top: 32px; color: var(--muted); font-size: 13px; }
+        .notice { padding: 12px 15px; border-left: 4px solid var(--blue); background: var(--surface); }
+        .page-break { break-before: page; }
+        .small { color: var(--muted); font-size: 12px; }
+        .toc li { margin: 5px 0; }
+        .nowrap { white-space: nowrap; }
+
+        @page { size: A4; margin: 16mm 15mm 18mm; }
+        @media print {
+            body { max-width: none; margin: 0; padding: 0; font-size: 10.5pt; }
+            h1 { font-size: 28pt; }
+            h2 { margin-top: 24pt; font-size: 18pt; }
+            h3 { font-size: 13pt; }
+            pre { font-size: 8pt; }
+            .cover { min-height: 255mm; margin: -1mm; }
+            a { color: inherit; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="cover">
+        <p class="eyebrow">Panduan fitur dan teknis</p>
+        <h1>Dokumentasi GemilangSolution</h1>
+        <p class="lead">Panduan penggunaan, alur data, konfigurasi, struktur basis data, dan contoh sintaks untuk website publik serta workspace admin GemilangSolution.</p>
+        <p class="meta">Versi dokumentasi: 1.0<br>Disusun: 30 November 2026<br>Stack: PHP, MySQL/MariaDB, JavaScript, CSS, Leaflet</p>
+    </header>
+
+    <section>
+        <h2>Daftar isi</h2>
+        <ol class="toc">
+            <li><a href="#ringkasan">Ringkasan sistem dan alur</a></li>
+            <li><a href="#instalasi">Persiapan dan konfigurasi lokal</a></li>
+            <li><a href="#halaman">Halaman dan URL</a></li>
+            <li><a href="#fitur-publik">Fitur website publik</a></li>
+            <li><a href="#fitur-admin">Fitur workspace admin</a></li>
+            <li><a href="#akses">Peran dan izin</a></li>
+            <li><a href="#database">Skema database</a></li>
+            <li><a href="#syntax">Contoh sintaks dan alur teknis</a></li>
+            <li><a href="#file">Peta file proyek</a></li>
+            <li><a href="#batasan">Catatan operasional dan batasan</a></li>
+            <li><a href="#screenshots">Screenshot halaman dan fitur</a></li>
+        </ol>
+    </section>
+
+    <section id="ringkasan">
+        <h2>1. Ringkasan sistem dan alur</h2>
+        <p>GemilangSolution adalah aplikasi website ISP berbasis PHP. Website publik menampilkan katalog paket dan menerima permintaan pemasangan. Workspace admin menyediakan ringkasan operasional, pengelolaan paket, pengelolaan data tabel, dan pengaturan akun serta izin.</p>
+        <table>
+            <thead><tr><th>Komponen</th><th>Tanggung jawab</th><th>Penyimpanan</th></tr></thead>
+            <tbody>
+                <tr><td>Website publik</td><td>Beranda, katalog, peta lokasi, dan formulir pemesanan.</td><td>Data paket, pelanggan, dan transaksi di MySQL.</td></tr>
+                <tr><td>Workspace admin</td><td>Dashboard, CRUD paket, CRUD data ISP, serta manajemen user/izin.</td><td>MySQL untuk data ISP; <code>data/users.json</code> untuk akun internal.</td></tr>
+                <tr><td>Autentikasi</td><td>Login, session, bootstrap admin pertama, dan logout terkonfirmasi.</td><td>Session PHP; password akun disimpan sebagai hash di file JSON.</td></tr>
+            </tbody>
+        </table>
+        <p class="notice">Aplikasi menggunakan form HTTP biasa dan PHP server-side. JavaScript dipakai untuk pencarian/pengurutan langsung, navigasi katalog, konfirmasi logout, serta inisialisasi peta.</p>
+    </section>
+
+    <section id="instalasi">
+        <h2>2. Persiapan dan konfigurasi lokal</h2>
+        <h3>Persyaratan</h3>
+        <ul>
+            <li>Apache/PHP melalui MAMP atau stack PHP yang kompatibel; modul <code>mysqli</code> dan <code>iconv</code> diperlukan.</li>
+            <li>MySQL/MariaDB dengan database bernama <code>isp_db</code>.</li>
+            <li>Akses internet di browser untuk memuat aset Leaflet dan ubin OpenStreetMap.</li>
+            <li>Direktori <code>data</code> harus dapat dibaca/ditulis PHP; Apache harus menghormati aturan akses <code>data/.htaccess</code>.</li>
+        </ul>
+
+        <h3>Menyiapkan database</h3>
+        <ol>
+            <li>Jalankan Apache dan MySQL di MAMP.</li>
+            <li>Buat database <code>isp_db</code> atau pilih database yang sudah tersedia.</li>
+            <li>Impor dump <code>isp_db latest.sql</code> melalui phpMyAdmin. Dump berisi skema dan data awal; isinya dapat berbeda dari database aktif.</li>
+            <li>Pastikan database memiliki tabel <code>paket</code>, <code>pelanggan</code>, <code>transaksi</code>, <code>network</code>, dan <code>karyawan</code>.</li>
+        </ol>
+
+        <h3>Konfigurasi koneksi database</h3>
+        <p><code>database.php</code> membaca environment variable di bawah. Nilai contoh ini bukan kredensial dan harus disesuaikan pada mesin tujuan.</p>
+        <pre><code>DB_HOST=127.0.0.1
+DB_PORT=8889
+DB_NAME=isp_db
+DB_USER=&lt;nama-pengguna-mysql&gt;
+DB_PASSWORD=&lt;rahasia-di-environment-server&gt;
+MAMP_MYSQL_CONFIG=&lt;opsional-path-ke-my.ini&gt;</code></pre>
+        <p>Jika <code>DB_PASSWORD</code> tidak disetel, implementasi mencoba membaca password dari bagian <code>[client]</code> di file MAMP <code>my.ini</code>. Jangan menaruh password database di source code atau dokumentasi. Environment variable harus tersedia untuk proses Apache/PHP; setelah mengubah konfigurasi server, restart layanan bila diperlukan.</p>
+        <p>Contoh URL preview lokal yang dipakai saat dokumentasi dibuat: <code>http://127.0.0.1:8081/gemilang/</code>. Port dan document root bergantung pada konfigurasi server.</p>
+
+        <h3>Membuat admin pertama</h3>
+        <ol>
+            <li>Jika belum ada akun berperan admin, atur <code>ADMIN_SETUP_KEY</code> pada environment server dengan nilai acak yang hanya diketahui administrator.</li>
+            <li>Buka <code>register.php</code>, isi kode bootstrap, identitas, dan password.</li>
+            <li>Admin pertama langsung masuk ke <code>dashboard.php</code>. Setelah ada admin, pendaftaran publik dibatasi; admin dapat membuat admin tambahan dari workspace.</li>
+            <li>Hapus atau rotasi kode bootstrap setelah akun awal dibuat.</li>
+        </ol>
+        <pre><code>ADMIN_SETUP_KEY=&lt;kode-bootstrap-kuat-yang-disimpan-di-server&gt;</code></pre>
+        <p class="small">Jangan membagikan nilai bootstrap, password, file session, atau isi <code>data/users.json</code>.</p>
+    </section>
+
+    <section id="halaman">
+        <h2>3. Halaman dan URL</h2>
+        <table>
+            <thead><tr><th>URL</th><th>Akses</th><th>Tujuan</th></tr></thead>
+            <tbody>
+                <tr><td><code>index.php</code></td><td>Publik</td><td>Beranda, paket pilihan, kontak, dan peta lokasi.</td></tr>
+                <tr><td><code>packages.php</code></td><td>Publik</td><td>Katalog lengkap, pencarian, filter tipe, dan sortir.</td></tr>
+                <tr><td><code>order.php?product=&lt;id&gt;</code></td><td>Publik</td><td>Detail paket serta pengajuan pemasangan.</td></tr>
+                <tr><td><code>login.php</code></td><td>Publik</td><td>Login admin/staf dengan email atau username.</td></tr>
+                <tr><td><code>register.php</code></td><td>Bootstrap/admin</td><td>Membuat admin pertama atau admin tambahan.</td></tr>
+                <tr><td><code>dashboard.php</code></td><td>Admin</td><td>Ringkasan paket, pelanggan, transaksi, jaringan, dan aktivitas.</td></tr>
+                <tr><td><code>products.php</code></td><td>Admin</td><td>CRUD paket internet.</td></tr>
+                <tr><td><code>admin-data.php?table=&lt;nama-tabel&gt;</code></td><td>Login dan izin data</td><td>Mengelola data pelanggan, transaksi, network, atau karyawan; satu jenis per halaman. Paket dikelola melalui <code>products.php</code>.</td></tr>
+                <tr><td><code>users.php</code></td><td>Admin</td><td>Membuat dan mengubah akun staf serta izin akses.</td></tr>
+                <tr><td><code>logout.php</code></td><td>POST dengan token</td><td>Mengakhiri session setelah konfirmasi.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="fitur-publik">
+        <h2>4. Fitur website publik</h2>
+        <h3>Beranda dan pilihan paket</h3>
+        <ul>
+            <li>Hero, navigasi anchor, panel paket pilihan, bagian informasi, kontak, dan footer.</li>
+            <li>Kartu paket dimuat dari tabel <code>paket</code>; kontrol panah menggeser kartu pada carousel.</li>
+            <li>Animasi orb dan orbit perangkat pada kartu paket menampilkan angka perangkat perkiraan yang dihitung dari <code>round(speed / 8)</code>. Angka tersebut bersifat ilustratif, bukan pengukuran kapasitas jaringan.</li>
+            <li>Teks unlimited, dedicated 1:1, dan deskripsi pemasaran ditampilkan sebagai teks UI; konfirmasikan kesesuaiannya dengan penawaran aktual.</li>
+        </ul>
+        <figure>
+            <img src="screenshots/09-beranda-hero.png" alt="Screenshot hero beranda GemilangSolution">
+            <figcaption>Gambar 1. Hero beranda dan navigasi utama.</figcaption>
+        </figure>
+
+        <h3>Katalog, pencarian, filter, dan sortir</h3>
+        <ul>
+            <li>Pencarian langsung mencocokkan substring pada nama, tipe koneksi, dan kecepatan; pencarian berjalan sejak satu karakter.</li>
+            <li>Filter tipe koneksi dapat dipadukan dengan pencarian.</li>
+            <li>Sortir tersedia untuk nama A–Z/Z–A, tipe A–Z/Z–A, serta kecepatan terendah/tertinggi. Opsi urutan awal mengembalikan susunan katalog.</li>
+            <li>Penghitung hasil diperbarui saat pencarian/filter berubah; pesan kosong tampil jika tidak ada paket yang cocok.</li>
+            <li>Memilih kartu membuka <code>order.php?product=&lt;id_paket&gt;</code>.</li>
+        </ul>
+        <figure>
+            <img src="screenshots/02-katalog-pencarian.png" alt="Screenshot katalog dengan pencarian fiber">
+            <figcaption>Gambar 2. Pencarian katalog dengan contoh query “fiber”; jumlah kartu yang tampil mengikuti data saat screenshot.</figcaption>
+        </figure>
+
+        <h3>Pengajuan pemasangan</h3>
+        <p>Form menampilkan ringkasan paket dan meminta nama, nomor telepon, email, serta alamat pemasangan. Server memvalidasi CSRF, panjang/format input, lalu membuat catatan pelanggan dan transaksi dalam satu transaksi database. Setelah tersimpan, halaman menampilkan nomor permintaan dan tautan WhatsApp dengan detail yang sudah diisi.</p>
+        <p>Proses ini mencatat permintaan pemasangan, bukan pembayaran atau aktivasi layanan. Ketersediaan jaringan dan pembayaran dikonfirmasi secara manual oleh tim.</p>
+        <figure>
+            <img src="screenshots/03-form-pemesanan.png" alt="Screenshot formulir permintaan pemasangan">
+            <figcaption>Gambar 3. Ringkasan paket dan formulir pengajuan pemasangan; tidak ada data pelanggan yang diisi pada screenshot.</figcaption>
+        </figure>
+
+        <h3>Peta lokasi</h3>
+        <p>Peta menggunakan Leaflet 1.9.4 dengan ubin OpenStreetMap. Pengunjung dapat menggeser peta, memakai tombol zoom, atau gestur sentuh, serta membuka popup penanda lokasi. Atribusi peta ditampilkan oleh Leaflet. Tombol “Buka di Google Maps” tetap membuka peta eksternal.</p>
+        <figure>
+            <img src="screenshots/10-peta-interaktif.png" alt="Screenshot peta interaktif dengan penanda lokasi">
+            <figcaption>Gambar 4. Peta lokasi interaktif dan penanda Gemilang CCTV Magelang.</figcaption>
+        </figure>
+    </section>
+
+    <section id="fitur-admin">
+        <h2>5. Fitur workspace admin</h2>
+        <h3>Login, pembuatan akun, dan session</h3>
+        <ul>
+            <li>Login menerima email atau username; verifikasi password memakai <code>password_verify()</code>.</li>
+            <li>Session memakai cookie HttpOnly, strict mode, dan cookie Secure saat HTTPS terdeteksi; session ID diperbarui setelah login.</li>
+            <li>Akun pengguna disimpan dalam <code>data/users.json</code>; password disimpan sebagai hash, bukan teks biasa. Penulisan JSON memakai file locking.</li>
+            <li>Admin diarahkan ke dashboard; peran staf diarahkan ke halaman data yang hak aksesnya ditentukan.</li>
+            <li>Form login memiliki checkbox “Ingat saya”, tetapi kode tidak membangun token remember-me persisten.</li>
+        </ul>
+
+        <h3>Dashboard</h3>
+        <p>Dashboard admin menghitung jumlah paket, pelanggan, transaksi, jaringan, node, dan koneksi. Widget tambahan menampilkan distribusi transaksi menurut hari dalam seluruh data, komposisi paket menurut tipe, lima transaksi terbaru, serta pintasan ke halaman penting. Nilai dashboard berubah mengikuti database.</p>
+        <figure>
+            <img src="screenshots/04-dashboard.png" alt="Screenshot dashboard admin dengan data pelanggan disamarkan">
+            <figcaption>Gambar 5. Dashboard admin. Nama pelanggan pada gambar demonstrasi telah diganti dengan teks contoh; angka agregat mengikuti database saat screenshot.</figcaption>
+        </figure>
+
+        <h3>Kelola paket internet</h3>
+        <ul>
+            <li>Menambahkan paket memerlukan nama, tipe, kecepatan Mbps, dan harga bulanan.</li>
+            <li>Form memvalidasi nama maksimal 40 karakter, tipe maksimal 30 karakter, kecepatan 1–99.999 Mbps, dan harga positif.</li>
+            <li>Perubahan dan penghapusan memakai POST serta token CSRF. Penghapusan dicegah jika paket masih direferensikan transaksi atau jaringan.</li>
+            <li>Tabel menampilkan jumlah transaksi per paket dan memiliki pencarian substring nama/tipe.</li>
+        </ul>
+        <figure>
+            <img src="screenshots/05-kelola-paket.png" alt="Screenshot halaman pengelolaan paket internet">
+            <figcaption>Gambar 6. Form tambah paket dan tabel paket pada workspace admin.</figcaption>
+        </figure>
+
+        <h3>Kelola data database</h3>
+        <p>Halaman menampilkan bagian terpisah untuk setiap tabel yang diizinkan: paket, pelanggan, transaksi, network, dan karyawan. Admin dapat melihat, mencari, menambah, mengubah, dan menghapus data sesuai izin. Form transaksi dan network menggunakan pilihan referensi paket/pelanggan; kunci utama dibuat database. Penghapusan yang melanggar foreign key akan ditolak dan ditampilkan sebagai pesan error.</p>
+        <figure>
+            <img src="screenshots/06-kelola-data-paket.png" alt="Screenshot bagian tabel paket dalam kelola data">
+            <figcaption>Gambar 7. Bagian tabel paket pada pengelolaan data: form tambah, pencarian tabel, dan aksi ubah/hapus.</figcaption>
+        </figure>
+
+        <h3>Kelola pengguna dan izin</h3>
+        <ul>
+            <li>Admin dapat membuat akun staf dengan username dan password awal; email akun staf dibentuk dari username dengan domain <code>gemilang.test</code>.</li>
+            <li>Role bawaan: admin, teknisi, dan keuangan. Admin mendapat akses penuh. Teknisi default melihat pelanggan; keuangan default melihat transaksi.</li>
+            <li>Admin dapat memilih hak lihat/tambah/ubah/hapus untuk tabel yang tersedia bagi role staf. Hak tulis otomatis mengharuskan hak lihat.</li>
+            <li>Role admin tidak dapat diubah menjadi staf oleh dirinya sendiri; setidaknya satu admin harus tetap ada. UI tidak menyediakan penghapusan akun atau reset password.</li>
+            <li>Pencarian user mencocokkan nama, username, email, dan peran.</li>
+        </ul>
+        <figure>
+            <img src="screenshots/07-izin-user.png" alt="Screenshot form pembuatan user dan pengaturan izin">
+            <figcaption>Gambar 8. Form akun staf dan panel izin per tabel.</figcaption>
+        </figure>
+
+        <h3>Logout</h3>
+        <p>Tombol keluar membuka dialog konfirmasi. Jika dikonfirmasi, form POST membawa token CSRF ke <code>logout.php</code>; endpoint menolak request GET atau token tidak valid, membersihkan cookie/session, lalu mengarahkan ke login.</p>
+        <figure>
+            <img src="screenshots/08-konfirmasi-logout.png" alt="Screenshot dialog konfirmasi logout">
+            <figcaption>Gambar 9. Dialog konfirmasi sebelum session admin diakhiri.</figcaption>
+        </figure>
+    </section>
+
+    <section id="akses">
+        <h2>6. Peran dan izin</h2>
+        <table>
+            <thead><tr><th>Role</th><th>Tabel yang tersedia</th><th>Izin awal</th></tr></thead>
+            <tbody>
+                <tr><td>Admin</td><td>paket, pelanggan, transaksi, network, karyawan</td><td>Lihat, tambah, ubah, hapus pada semua tabel.</td></tr>
+                <tr><td>Teknisi</td><td>pelanggan</td><td>Lihat; admin dapat memberi izin tulis.</td></tr>
+                <tr><td>Keuangan</td><td>transaksi</td><td>Lihat; admin dapat memberi izin tulis.</td></tr>
+            </tbody>
+        </table>
+        <p>Setiap jenis data dikelola pada halaman tersendiri, misalnya <code>admin-data.php?table=pelanggan</code> atau <code>admin-data.php?table=transaksi</code>. Data paket dikelola khusus melalui <code>products.php</code>. Halaman <code>admin-data.php</code> mengecek izin pada server untuk setiap request, tidak hanya menyembunyikan tombol. Akses di luar tabel/aksi yang dikenal ditolak. Akun dengan peran valid tetapi tanpa izin lihat data akan mendapat pemberitahuan bahwa belum ada data yang dapat diakses.</p>
+        <pre><code>// Bentuk izin yang disimpan pada record user:
+[
+    "pelanggan" =&gt; ["view", "create", "update"],
+    "transaksi" =&gt; ["view"]
+]</code></pre>
+    </section>
+
+    <section id="database">
+        <h2>7. Skema database</h2>
+        <p>Database default bernama <code>isp_db</code>. Dump sumber ada di <code>isp_db latest.sql</code>. Tabel utama dan kolom yang dipakai aplikasi:</p>
+        <table>
+            <thead><tr><th>Tabel</th><th>Kolom utama</th><th>Relasi</th></tr></thead>
+            <tbody>
+                <tr><td>paket</td><td><code>id_paket</code>, <code>nama_paket</code>, <code>speed</code>, <code>tipe</code>, <code>harga</code></td><td>Direferensikan network dan transaksi.</td></tr>
+                <tr><td>pelanggan</td><td><code>id_pelanggan</code>, <code>nama_pelanggan</code>, <code>kontak</code>, <code>alamat</code>, <code>email</code></td><td>Direferensikan transaksi.</td></tr>
+                <tr><td>transaksi</td><td><code>id_transaksi</code>, <code>tgl</code>, <code>id_pelanggan</code>, <code>id_paket</code></td><td>FK ke pelanggan dan paket.</td></tr>
+                <tr><td>network</td><td><code>id_line</code>, <code>id_paket</code>, <code>nama_line</code>, <code>jml_node</code>, <code>jml_connection</code></td><td>FK ke paket.</td></tr>
+                <tr><td>karyawan</td><td><code>id_karyawan</code>, <code>nama_karyawan</code>, <code>jobdesk</code>, <code>jk</code>, <code>kontak</code></td><td>Tidak direlasikan pada dump saat ini.</td></tr>
+            </tbody>
+        </table>
+        <p>Relasi: <code>transaksi.id_pelanggan → pelanggan.id_pelanggan</code>, <code>transaksi.id_paket → paket.id_paket</code>, dan <code>network.id_paket → paket.id_paket</code>. ID setiap tabel adalah primary key auto-increment. Database user tidak berada pada skema SQL tersebut; akun aplikasi disimpan terpisah dalam JSON.</p>
+        <h3>Contoh DDL inti</h3>
+        <p>DDL ringkas berikut menunjukkan kolom dan relasi yang dibutuhkan. Untuk mereplikasi persis, gunakan dump proyek karena dump juga menetapkan charset, indeks, auto-increment, dan data awal.</p>
+        <pre><code>CREATE TABLE paket (
+  id_paket INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  nama_paket VARCHAR(40) NOT NULL,
+  speed INT NOT NULL,
+  tipe VARCHAR(30) NOT NULL,
+  harga INT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE pelanggan (
+  id_pelanggan INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  nama_pelanggan VARCHAR(30) NOT NULL,
+  kontak VARCHAR(15) NOT NULL,
+  alamat VARCHAR(80) NOT NULL,
+  email VARCHAR(80) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE transaksi (
+  id_transaksi INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  tgl DATE NOT NULL,
+  id_pelanggan INT NOT NULL,
+  id_paket INT NOT NULL,
+  FOREIGN KEY (id_pelanggan) REFERENCES pelanggan(id_pelanggan),
+  FOREIGN KEY (id_paket) REFERENCES paket(id_paket)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE network (
+  id_line INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  id_paket INT NOT NULL,
+  nama_line VARCHAR(30) NOT NULL,
+  jml_node INT NOT NULL,
+  jml_connection INT NOT NULL,
+  FOREIGN KEY (id_paket) REFERENCES paket(id_paket)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE karyawan (
+  id_karyawan INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  nama_karyawan VARCHAR(30) NOT NULL,
+  jobdesk VARCHAR(15) NOT NULL,
+  jk VARCHAR(20) NOT NULL,
+  kontak VARCHAR(15) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</code></pre>
+        <p class="small">Dump SQL proyek memuat record data bisnis. Dokumentasi ini hanya mencantumkan skema dan sengaja tidak menyalin nama, email, alamat, atau nomor pelanggan dari dump.</p>
+    </section>
+
+    <section id="syntax">
+        <h2>8. Contoh sintaks dan alur teknis</h2>
+        <h3>Koneksi mysqli melalui environment</h3>
+        <pre><code>$host = getenv("DB_HOST") ?: "127.0.0.1";
+$port = (int) (getenv("DB_PORT") ?: 8889);
+$database = getenv("DB_NAME") ?: "isp_db";
+$username = getenv("DB_USER") ?: "root";
+$password = getenv("DB_PASSWORD");
+
+$connection = new mysqli($host, $username, $password, $database, $port);
+$connection-&gt;set_charset("utf8mb4");</code></pre>
+        <p>Implementasi aktual juga mengaktifkan exception mode, membaca opsi password MAMP jika environment tidak menyediakan password, mencatat error teknis ke log, dan menampilkan pesan koneksi yang aman untuk pengguna.</p>
+
+        <h3>Membaca paket dengan prepared statement</h3>
+        <pre><code>$statement = databaseConnection()-&gt;prepare(
+    "SELECT id_paket, nama_paket, speed, tipe, harga
+     FROM paket WHERE id_paket = ?"
+);
+$statement-&gt;bind_param("i", $productId);
+$statement-&gt;execute();
+$product = $statement-&gt;get_result()-&gt;fetch_assoc();
+$statement-&gt;close();</code></pre>
+
+        <h3>Sintaks request pemesanan</h3>
+        <p>URL memilih produk melalui query string; submit memakai POST. Nilai token CSRF dibuat server per session.</p>
+        <pre><code>GET  /order.php?product=100001
+POST /order.php
+Content-Type: application/x-www-form-urlencoded
+
+csrf_token=&lt;token-session&gt;
+product=&lt;id-paket&gt;
+name=&lt;nama-pemesan&gt;
+phone=&lt;nomor-telepon&gt;
+email=&lt;alamat-email&gt;
+address=&lt;alamat-pemasangan&gt;</code></pre>
+        <p>Aturan validasi saat ini: nama wajib dan maksimal 30 karakter; nomor telepon 8–15 karakter dari digit/spasi/tanda telepon yang diizinkan; email valid maksimal 80 karakter; alamat wajib maksimal 80 karakter.</p>
+
+        <h3>Menyimpan pelanggan dan transaksi atomik</h3>
+        <pre><code>$connection-&gt;begin_transaction();
+try {
+    // INSERT pelanggan; simpan insert_id sebagai $customerId.
+    // INSERT transaksi dengan tanggal CURDATE(), $customerId, dan $productId.
+    $connection-&gt;commit();
+} catch (Throwable $exception) {
+    $connection-&gt;rollback();
+    throw $exception;
+}</code></pre>
+        <p>Kedua insert dilakukan bersama: jika satu gagal, perubahan dibatalkan agar tidak ada transaksi tanpa pelanggan atau sebaliknya.</p>
+
+        <h3>Pencarian katalog JavaScript</h3>
+        <pre><code>const normalize = value =&gt; value.trim().toLocaleLowerCase("id-ID");
+const matchesSearch =
+    !query || normalize(`${name} ${type} ${speed} Mbps`).includes(query);
+const matchesType = !selectedType || type === selectedType;
+
+card.hidden = !(matchesSearch &amp;&amp; matchesType);</code></pre>
+        <p>Pencarian berjalan pada event <code>input</code>, sehingga hasil diperbarui saat karakter pertama diketik. Sortir menggunakan <code>Intl.Collator("id", { numeric: true })</code> untuk teks dan pembanding angka untuk kecepatan.</p>
+
+        <h3>Operasi CRUD admin</h3>
+        <p>Form pengelolaan data mengirim identitas tabel, aksi, ID record, token CSRF, dan field pada POST.</p>
+        <pre><code>POST /admin-data.php?table=pelanggan
+
+csrf_token=&lt;token-session&gt;
+table=pelanggan
+action=save
+record_id=&lt;kosong-untuk-tambah-atau-id-untuk-ubah&gt;
+nama_pelanggan=&lt;nama&gt;
+kontak=&lt;nomor-kontak&gt;
+alamat=&lt;alamat&gt;
+email=&lt;alamat-email&gt;</code></pre>
+        <p>Untuk penghapusan, aksi bernilai <code>delete</code> dan <code>record_id</code> wajib berisi ID yang ada. Backend membatasi nama tabel/kolom melalui daftar skema yang diizinkan, memeriksa role dan izin aksi, memvalidasi field, serta menjalankan operasi dengan prepared statement.</p>
+
+        <h3>Role, route protection, dan logout</h3>
+        <pre><code>requireAdmin("login.php");       // halaman khusus admin
+requireCurrentAppUser("login.php"); // halaman pengguna yang login
+
+if (currentUserCan("pelanggan", "update")) {
+    // tampilkan/izinkan aksi ubah yang sesuai
+}</code></pre>
+        <pre><code>&lt;form method="post" action="logout.php"&gt;
+  &lt;input type="hidden" name="csrf_token" value="&lt;token-session&gt;"&gt;
+  &lt;button type="submit"&gt;Keluar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </section>
+
+    <section id="file">
+        <h2>9. Peta file proyek</h2>
+        <table>
+            <thead><tr><th>File/direktori</th><th>Peran</th></tr></thead>
+            <tbody>
+                <tr><td><code>index.php</code></td><td>Beranda publik, carousel paket, kontak, peta Leaflet.</td></tr>
+                <tr><td><code>packages.php</code></td><td>Katalog, filter, pencarian, sortir, kartu paket.</td></tr>
+                <tr><td><code>order.php</code></td><td>Validasi form pemesanan, simpan pelanggan/transaksi, tautan WhatsApp.</td></tr>
+                <tr><td><code>login.php</code>, <code>register.php</code>, <code>logout.php</code></td><td>Autentikasi, bootstrap/admin signup, dan terminasi session.</td></tr>
+                <tr><td><code>dashboard.php</code></td><td>Widget statistik dan aktivitas admin.</td></tr>
+                <tr><td><code>products.php</code></td><td>CRUD khusus paket dan pencarian tabel.</td></tr>
+                <tr><td><code>admin-data.php?table=&lt;nama-tabel&gt;</code></td><td>CRUD pelanggan, transaksi, network, dan karyawan; satu jenis data per halaman.</td></tr>
+                <tr><td><code>users.php</code></td><td>Form akun staf, pengaturan role/izin, pencarian user.</td></tr>
+                <tr><td><code>database.php</code>, <code>product_catalog.php</code></td><td>Koneksi mysqli dan fungsi baca produk/simpan pesanan.</td></tr>
+                <tr><td><code>session.php</code>, <code>user_store.php</code></td><td>Session, otorisasi, role, normalisasi izin, penyimpanan akun JSON.</td></tr>
+                <tr><td><code>admin-glass.css</code>, <code>auth.css</code></td><td>Gaya bersama admin dan halaman autentikasi.</td></tr>
+                <tr><td><code>logout-confirm.js</code>, <code>logout-confirm.css</code></td><td>Dialog konfirmasi logout dan tampilannya.</td></tr>
+                <tr><td><code>data/users.json</code>, <code>data/.htaccess</code></td><td>Penyimpanan akun dan penolakan akses HTTP langsung pada Apache.</td></tr>
+                <tr><td><code>isp_db latest.sql</code></td><td>Dump skema/data MySQL untuk setup atau pemulihan database.</td></tr>
+                <tr><td><code>gemilang-logo.svg</code>, <code>hero-fiber-network.png</code>, <code>auth-illustration.svg</code></td><td>Asset visual website.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="batasan">
+        <h2>10. Catatan operasional dan batasan</h2>
+        <ul>
+            <li>Form pemesanan membuat pelanggan dan transaksi. Tidak ada gerbang pembayaran, status pembayaran, aktivasi otomatis, ataupun pemeriksaan cakupan jaringan.</li>
+            <li>Akun aplikasi tersimpan di satu file JSON lokal, terpisah dari MySQL. Sertakan backup yang aman dan permission filesystem yang tepat saat deployment.</li>
+            <li><code>data/.htaccess</code> melindungi direktori pada Apache. Server selain Apache perlu aturan setara agar file JSON tidak dapat diunduh melalui web.</li>
+            <li>Peta memerlukan koneksi eksternal ke CDN Leaflet dan server tile OpenStreetMap; atribusi wajib dipertahankan dan kebijakan penggunaan tile server harus dipatuhi.</li>
+            <li>Nomor WhatsApp tujuan dikonfigurasi di <code>order.php</code>. Kontak, email contoh, alamat placeholder, serta isi pemasaran di <code>index.php</code> perlu diperiksa sebelum dipakai secara publik.</li>
+            <li>Dump database dapat berisi data pelanggan/karyawan. Jangan menyertakan record produksi, password, token, atau kredensial pada dokumentasi publik.</li>
+            <li>Jumlah di dashboard dan contoh screenshot adalah snapshot saat pengambilan; nilainya akan berubah saat isi database berubah.</li>
+            <li>Sidebar admin berubah menjadi navigasi bawah pada layar kecil. Tabel yang lebar dapat digeser horizontal; formulir disusun ulang agar sesuai layar.</li>
+        </ul>
+    </section>
+
+    <section id="screenshots" class="page-break">
+        <h2>11. Screenshot halaman dan fitur</h2>
+        <p class="small">Screenshot dibuat dari aplikasi lokal pada 30 November 2026. Pada gambar dashboard, identitas transaksi diganti dengan teks demonstrasi. Screenshot form pemesanan sengaja tidak berisi data pribadi.</p>
+
+        <figure>
+            <img src="screenshots/09-beranda-hero.png" alt="Hero beranda">
+            <figcaption>Beranda: hero, navigasi, dan ajakan melihat paket.</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/10-peta-interaktif.png" alt="Peta interaktif">
+            <figcaption>Fitur peta: kontrol zoom, atribusi OpenStreetMap, dan penanda lokasi.</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/02-katalog-pencarian.png" alt="Katalog dengan hasil pencarian">
+            <figcaption>Katalog: pencarian langsung, sortir/filter, dan hasil yang cocok.</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/03-form-pemesanan.png" alt="Form pemesanan">
+            <figcaption>Pemesanan: detail paket dan formulir pengajuan.</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/04-dashboard.png" alt="Dashboard admin dengan data contoh">
+            <figcaption>Dashboard: metrik, grafik aktivitas, komposisi paket, transaksi demo, dan pintasan.</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/05-kelola-paket.png" alt="Kelola paket internet">
+            <figcaption>Admin: form tambah paket dan daftar paket.</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/06-kelola-data-paket.png" alt="Kelola tabel paket">
+            <figcaption>Admin: kelola data tabel paket dengan pencarian serta aksi CRUD.</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/07-izin-user.png" alt="Form pengaturan izin user">
+            <figcaption>Admin: pengaturan role dan izin tabel untuk akun staf.</figcaption>
+        </figure>
+        <figure>
+            <img src="screenshots/08-konfirmasi-logout.png" alt="Dialog logout">
+            <figcaption>Admin: dialog untuk mengonfirmasi logout.</figcaption>
+        </figure>
+    </section>
+
+    <footer>
+        <hr>
+        <p class="small">Dokumentasi ini merangkum implementasi yang tersedia di proyek GemilangSolution. Untuk konfigurasi produksi, tinjau ulang kredensial, data kontak, kebijakan tile peta, backup, serta izin filesystem dan web server.</p>
+    </footer>
+</body>
+</html>
